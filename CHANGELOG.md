@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Theory
+
+- **Theory, beside the training.** One short lesson a day on Home: rope and knots, site signals,
+  physics demos and solo-developer skills. Hands-on topics come up on training days, desk topics
+  on rest days. Each ends in a recall question, and your answer decides when it returns
+  (1, 3, 7, 16, then 35 days). Progress syncs and travels in the backup. See `docs/THEORY.md`.
+
 ### The AI Coach
 
 openGym could always progress a plan. It could never *write* one, and it never looked at the

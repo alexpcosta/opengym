@@ -19,7 +19,9 @@ export const DEF = {
   // AI Coach (issue: AI enablement). null until the profile opts in — a null namespace is the
   // same app it was before the feature existed, which is what Epic F asks for. Shape and
   // bounds live in lib/coach.js.
-  coach: null
+  coach: null,
+  // Theory reviews, keyed by lesson id. null until the first one. Shape in lib/learn.js.
+  learn: null
 }
 const clone = o => JSON.parse(JSON.stringify(o))
 
@@ -31,7 +33,7 @@ function loadState() {
   return clone(DEF)
 }
 
-const hasData = st => !!((st.workouts || []).length || (st.routines || []).length || (st.bodyweight || []).length)
+const hasData = st => !!((st.workouts || []).length || (st.routines || []).length || (st.bodyweight || []).length || Object.keys(st.learn || {}).length)
 
 export const useStore = create((set, get) => {
   let pushTm = null

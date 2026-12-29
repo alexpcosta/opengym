@@ -1,0 +1,70 @@
+import { useState } from 'react'
+import { useNavigate, useParams, Navigate } from 'react-router-dom'
+import { useStore } from '../store/useStore.js'
+import { lessonById, trackOf, reviewCard, capstanRatio, INTERVALS } from '../lib/learn.js'
+import { todayISO, fmtNum } from '../lib/format.js'
+import { t } from '../lib/i18n.js'
+import Icon from '../components/Icon.jsx'
+import { Button, Slider } from '../components/ui.jsx'
+
+function Capstan() {
+  const [wraps, setWraps] = useState(1)
+  const [mu, setMu] = useState(0.3)
+  return <div className="card">
+    <h2>{t('Try it')}</h2>
+    <div className="big">{fmtNum(capstanRatio(wraps, mu))}×</div>
+    <div className="muted small" style={{ marginBottom: 12 }}>{t('Load held per unit of pull on the free end')}</div>
+    <div className="row between small"><span>{t('Wraps')}</span><span>{fmtNum(wraps)}</span></div>
+    <Slider value={wraps} min={0} max={4} step={0.5} onChange={setWraps} />
+    <div className="row between small" style={{ marginTop: 8 }}><span>{t('Friction (μ)')}</span><span>{mu.toFixed(2)}</span></div>
+    <Slider value={mu} min={0.1} max={0.5} step={0.05} onChange={setMu} />
+  </div>
+}
+
+export default function Lesson() {
+  const { id } = useParams()
+  const nav = useNavigate()
+  const S = useStore(s => s.S)
+  const update = useStore(s => s.update)
+  const [shown, setShown] = useState(false)
+  const l = lessonById(id)
+  if (!l) return <Navigate to="/theory" replace />
+
+  const card = S.learn?.[l.id]
+  const today = todayISO()
+  const grade = g => {
+    update(s => { s.learn = { ...s.learn, [l.id]: reviewCard(s.learn?.[l.id], g, today) } })
+    nav('/theory')
+  }
+  // each answer says when the lesson comes back, so the choice has a visible consequence
+  const Grade = ({ g, label, variant }) =>
+    <button className={'btn th-g ' + variant} onClick={() => grade(g)}>
+      <span>{t(label)}</span><small>{t('{0} d', INTERVALS[reviewCard(card, g, today).box])}</small>
+    </button>
+
+  return <div className="narrow">
+    <div className="hdr">
+      <div className="row"><button className="iconbtn" onClick={() => nav('/theory')} aria-label={t('Back')}><Icon name="chevronLeft" /></button>
+        <div><h1 className="t-title">{t(l.title)}</h1><div className="sub">{t(trackOf(l).title)}</div></div></div>
+    </div>
+    <p className="th-why">{t(l.why)}</p>
+    {l.safety && <div className="th-safe"><Icon name="shield" /><span>{t(l.safety)}</span></div>}
+    <div className="card">
+      <ol className="th-steps">{l.steps.map((s, i) => <li key={i}>{t(s)}</li>)}</ol>
+    </div>
+    {l.demo === 'capstan' && <Capstan />}
+    <div className="card"><h2>{t('Drill')}</h2><div className="t-callout">{t(l.drill)}</div></div>
+    <div className="card">
+      <h2>{t('Recall')}</h2>
+      <div className="t-head" style={{ marginBottom: 12 }}>{t(l.q)}</div>
+      {!shown ? <Button variant="tinted" onClick={() => setShown(true)}>{t('Show answer')}</Button> : <>
+        <div className="t-callout" style={{ marginBottom: 14 }}>{t(l.a)}</div>
+        <div className="row" style={{ gap: 8 }}>
+          <Grade g="again" label="Forgot" variant="danger" />
+          <Grade g="hard" label="Hard" variant="" />
+          <Grade g="good" label="Got it" variant="primary" />
+        </div>
+      </>}
+    </div>
+  </div>
+}

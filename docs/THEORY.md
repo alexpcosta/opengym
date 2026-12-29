@@ -1,0 +1,34 @@
+# Theory
+
+The desk half of training: 19 short lessons in four tracks, one offered per day.
+
+| Track | Offered on | Lessons |
+| --- | --- | --- |
+| Rope & knots | training days | 6 |
+| Site signals | training days | 4 |
+| Physics demos | rest days | 4 |
+| Solo developer | rest days | 5 |
+
+## Where it appears
+
+- **Home:** one row under the workout. There is no sixth tab; the bar is full at five.
+- **`/theory`:** every track, with progress and the next review date.
+- **`/theory/:id`:** why it matters, safety note, steps, drill, then a recall question.
+
+## How it schedules
+
+Due reviews come first, oldest first. Otherwise the next new lesson comes from the matching
+track you have covered least. *Got it* moves a lesson up the ladder (1, 3, 7, 16, 35 days),
+*Hard* repeats the interval, and *Forgot* returns it to one day. The logic is in
+`frontend/src/lib/learn.js`, with tests beside it.
+
+## Adding a lesson
+
+Add an object to `LESSONS` in `frontend/src/lib/learn-data.js`. Ids are saved in user state, so
+never rename one. Rope and signal lessons must carry a `safety` note; a test enforces it.
+
+## Limits
+
+- Lesson text is English only. The interface strings fall back to English in other languages.
+- Knots have written steps but no diagrams yet.
+- This is a study aid. It does not qualify anyone as a crane signal person or rigger.

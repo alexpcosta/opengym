@@ -913,3 +913,25 @@ h4.sec{
   .exmedia img{height:380px}
   .hm-wrap{display:flex;flex-direction:column;align-items:center}
 }
+
+/* ------------------------------------------------------------- theory ---- */
+.th-card{display:flex;align-items:center;gap:10px;width:100%;text-align:left}
+.th-card:active{background:var(--surface-2)}
+.th-m{flex:1;min-width:0;display:flex;flex-direction:column}
+.th-card .lbl2{font-size:12px;color:var(--label-2)}
+.th-card .ttl{font-size:17px;letter-spacing:-.012em}
+.th-why{color:var(--label-2);line-height:1.4;margin:0 4px 14px}
+.th-safe{
+  display:flex;gap:10px;padding:12px 14px;margin-bottom:12px;border-radius:var(--r-card);
+  background:color-mix(in srgb,var(--orange) 14%,transparent);font-size:14px;line-height:1.4;
+}
+.th-safe .icn{color:var(--orange);font-size:19px}
+.th-steps{list-style:none;counter-reset:s}
+.th-steps li{counter-increment:s;position:relative;padding:9px 0 9px 36px;font-size:16px;line-height:1.38}
+.th-steps li::before{
+  content:counter(s);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;
+  background:var(--surface-2);color:var(--label-2);font-size:12px;font-weight:500;
+  display:flex;align-items:center;justify-content:center;
+}
+.th-g{flex:1;flex-direction:column;gap:1px;padding:10px 6px}
+.th-g small{font-size:12px;font-weight:400}
