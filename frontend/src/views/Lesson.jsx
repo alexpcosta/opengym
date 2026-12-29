@@ -7,6 +7,7 @@ import { KNOTS } from '../lib/knots.js'
 import { t } from '../lib/i18n.js'
 import Icon from '../components/Icon.jsx'
 import KnotDiagram from '../components/KnotDiagram.jsx'
+import Practice, { PoseRow } from '../components/Practice.jsx'
 import { Button, Slider } from '../components/ui.jsx'
 
 // Diagram and steps in one card: tap a step, or walk through with the arrows.
@@ -44,8 +45,10 @@ export default function Lesson() {
   const nav = useNavigate()
   const S = useStore(s => s.S)
   const update = useStore(s => s.update)
-  const [shown, setShown] = useState(false)
   const l = lessonById(id)
+  const known = !!S.learn?.[id]
+  const [open, setOpen] = useState(!known)
+  const [started, setStarted] = useState(known)
   if (!l) return <Navigate to="/theory" replace />
 
   const card = S.learn?.[l.id]
@@ -65,24 +68,24 @@ export default function Lesson() {
       <div className="row"><button className="iconbtn" onClick={() => nav('/theory')} aria-label={t('Back')}><Icon name="chevronLeft" /></button>
         <div><h1 className="t-title">{t(l.title)}</h1><div className="sub">{t(trackOf(l).title)}</div></div></div>
     </div>
-    <p className="th-why">{t(l.why)}</p>
+    {!started && <p className="th-why">{t(l.why)}</p>}
     {l.safety && <div className="th-safe"><Icon name="shield" /><span>{t(l.safety)}</span></div>}
-    {KNOTS[l.id] ? <KnotSteps lesson={l} /> : <div className="card">
-      <ol className="th-steps">{l.steps.map((s, i) => <li key={i}>{t(s)}</li>)}</ol>
-    </div>}
-    {l.demo === 'capstan' && <Capstan />}
-    <div className="card"><h2>{t('Drill')}</h2><div className="t-callout">{t(l.drill)}</div></div>
-    <div className="card">
-      <h2>{t('Recall')}</h2>
-      <div className="t-head" style={{ marginBottom: 12 }}>{t(l.q)}</div>
-      {!shown ? <Button variant="tinted" onClick={() => setShown(true)}>{t('Show answer')}</Button> : <>
-        <div className="t-callout" style={{ marginBottom: 14 }}>{t(l.a)}</div>
+    {started && <Practice lesson={l}>
         <div className="row" style={{ gap: 8 }}>
           <Grade g="again" label="Forgot" variant="danger" />
           <Grade g="hard" label="Hard" variant="" />
           <Grade g="good" label="Got it" variant="primary" />
         </div>
-      </>}
-    </div>
+      </Practice>}
+    {/* on a review the lesson stays folded: looking it up first would answer the quiz */}
+    {!open ? <div style={{ marginBottom: 12 }}><Button variant="tinted" onClick={() => setOpen(true)}>{t('Show the lesson again')}</Button></div> : <>
+      {l.poses && <div className="card"><PoseRow poses={l.poses} /></div>}
+      {KNOTS[l.id] ? <KnotSteps lesson={l} /> : <div className="card">
+        <ol className="th-steps">{l.steps.map((s, i) => <li key={i}>{t(s)}</li>)}</ol>
+      </div>}
+      {l.demo === 'capstan' && <Capstan />}
+      <div className="card"><h2>{t('Drill')}</h2><div className="t-callout">{t(l.drill)}</div></div>
+    </>}
+    {!started && <Button variant="primary" onClick={() => { setOpen(false); setStarted(true); window.scrollTo(0, 0) }}>{t('Test yourself')}</Button>}
   </div>
 }

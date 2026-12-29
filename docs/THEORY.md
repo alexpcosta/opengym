@@ -13,7 +13,18 @@ The desk half of training: 19 short lessons in four tracks, one offered per day.
 
 - **Home:** one row under the workout. There is no sixth tab; the bar is full at five.
 - **`/theory`:** every track, with progress and the next review date.
-- **`/theory/:id`:** why it matters, safety note, steps, drill, then a recall question.
+- **`/theory/:id`:** why it matters, safety note, steps, drill, then three recall rounds.
+
+## The three rounds
+
+The aim is recall on a work site, with no phone in hand, so each round removes some of the screen.
+
+1. **See it:** a visual quiz. Hidden knot crossings, hand signals to name, moves to put in order.
+2. **Picture it:** the pictures go away. Run it in your head and with your hands.
+3. **Carry it:** one short phrase, then you grade the run you did without the screen.
+
+On a review the lesson starts folded, so you recall before you reread. Round one is generated in
+`frontend/src/lib/practice.js` from the lesson's `chain`, `poses` and knot drawing.
 
 ## How it schedules
 

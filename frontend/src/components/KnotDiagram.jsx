@@ -18,7 +18,7 @@ function runs(line, back) {
 
 // The rope laid down in the current step takes the accent colour; everything before it is
 // neutral, so each step shows one move.
-export default function KnotDiagram({ id, step, label }) {
+export default function KnotDiagram({ id, step, label, mask = -1 }) {
   const k = KNOTS[id]
   const { lines, crossings } = useMemo(() => resolveKnot(k), [k])
   const last = k.ropes.length - 1
@@ -47,6 +47,7 @@ export default function KnotDiagram({ id, step, label }) {
     {layer(false)}
     {/* redraw a short piece of the upper strand over each crossing */}
     {crossings.map((x, i) => {
+      if (i === mask) return <g key="mask"><circle className="kn-mask" cx={x.x} cy={x.y} r="23" /><text className="kn-q" x={x.x} y={x.y + 8} textAnchor="middle">?</text></g>
       if (x.a.u > end(x.a.r) || x.b.u > end(x.b.r)) return null
       const reach = (k.ropes[x.under.r].w || 14) / 2 + 11
       const near = upTo(x.over.r).filter(p => !p.back && Math.abs(p.u - x.over.u) < 1 && Math.hypot(p.x - x.x, p.y - x.y) < reach)
