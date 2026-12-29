@@ -27,8 +27,15 @@ track you have covered least. *Got it* moves a lesson up the ladder (1, 3, 7, 16
 Add an object to `LESSONS` in `frontend/src/lib/learn-data.js`. Ids are saved in user state, so
 never rename one. Rope and signal lessons must carry a `safety` note; a test enforces it.
 
+## Knot diagrams
+
+`frontend/src/lib/knots.js` holds each rope as control points plus an `over` string, one letter
+per crossing in travel order. Crossings are found from the geometry and the tests fail if any
+crossing does not have exactly one strand on top. `steps` says how far the rope is drawn at each
+lesson step. A lesson gets a diagram when `KNOTS` has an entry under its id.
+
 ## Limits
 
 - Lesson text is English only. The interface strings fall back to English in other languages.
-- Knots have written steps but no diagrams yet.
+- Three of the six knots have diagrams: bowline, clove hitch and sheet bend.
 - This is a study aid. It does not qualify anyone as a crane signal person or rigger.

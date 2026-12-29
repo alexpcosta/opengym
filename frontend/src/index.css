@@ -935,3 +935,16 @@ h4.sec{
 }
 .th-g{flex:1;flex-direction:column;gap:1px;padding:10px 6px}
 .th-g small{font-size:12px;font-weight:400}
+
+/* knot diagrams — the gap stroke must match the card it sits on */
+.kn{display:block;width:100%;max-height:300px}
+.kn path{fill:none;stroke-linejoin:round}
+.kn-gap{stroke:var(--surface)}
+.kn-rope{stroke:var(--grey)} .kn-rope.alt{stroke:var(--brown)} .kn-rope.new{stroke:var(--acc)}
+.kn-post{fill:var(--surface-3)}
+.kn text{fill:var(--label-2);font-size:13px}
+.kn-nav{background:var(--surface-2)} .kn-nav:disabled{opacity:.32}
+.th-steps.tap li{padding:0}
+.th-steps.tap button{display:block;width:100%;text-align:left;padding:9px 0 9px 36px;min-height:44px;color:var(--label-2);line-height:1.38}
+.th-steps.tap .on button{color:var(--label)}
+.th-steps.tap .on::before{background:var(--acc);color:var(--on-acc)}

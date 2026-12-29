@@ -3,9 +3,27 @@ import { useNavigate, useParams, Navigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { lessonById, trackOf, reviewCard, capstanRatio, INTERVALS } from '../lib/learn.js'
 import { todayISO, fmtNum } from '../lib/format.js'
+import { KNOTS } from '../lib/knots.js'
 import { t } from '../lib/i18n.js'
 import Icon from '../components/Icon.jsx'
+import KnotDiagram from '../components/KnotDiagram.jsx'
 import { Button, Slider } from '../components/ui.jsx'
+
+// Diagram and steps in one card: tap a step, or walk through with the arrows.
+function KnotSteps({ lesson }) {
+  const [i, setI] = useState(0)
+  const n = lesson.steps.length
+  return <div className="card">
+    <KnotDiagram id={lesson.id} step={i} label={t('{0}, step {1} of {2}', t(lesson.title), i + 1, n)} />
+    <div className="row between" style={{ margin: '8px 0' }}>
+      <button className="iconbtn kn-nav" disabled={!i} onClick={() => setI(i - 1)} aria-label={t('Previous step')}><Icon name="chevronLeft" /></button>
+      <span className="small muted">{t('Step {0} of {1}', i + 1, n)}</span>
+      <button className="iconbtn kn-nav" disabled={i === n - 1} onClick={() => setI(i + 1)} aria-label={t('Next step')}><Icon name="chevronRight" /></button>
+    </div>
+    <ol className="th-steps tap">{lesson.steps.map((s, k) =>
+      <li key={k} className={k === i ? 'on' : ''}><button onClick={() => setI(k)} aria-current={k === i ? 'step' : undefined}>{t(s)}</button></li>)}</ol>
+  </div>
+}
 
 function Capstan() {
   const [wraps, setWraps] = useState(1)
@@ -49,9 +67,9 @@ export default function Lesson() {
     </div>
     <p className="th-why">{t(l.why)}</p>
     {l.safety && <div className="th-safe"><Icon name="shield" /><span>{t(l.safety)}</span></div>}
-    <div className="card">
+    {KNOTS[l.id] ? <KnotSteps lesson={l} /> : <div className="card">
       <ol className="th-steps">{l.steps.map((s, i) => <li key={i}>{t(s)}</li>)}</ol>
-    </div>
+    </div>}
     {l.demo === 'capstan' && <Capstan />}
     <div className="card"><h2>{t('Drill')}</h2><div className="t-callout">{t(l.drill)}</div></div>
     <div className="card">
