@@ -920,7 +920,7 @@ h4.sec{
 .th-m{flex:1;min-width:0;display:flex;flex-direction:column}
 .th-card .lbl2{font-size:12px;color:var(--label-2)}
 .th-card .ttl{font-size:17px;letter-spacing:-.012em}
-.th-why{color:var(--label-2);line-height:1.4;margin:0 4px 14px}
+.th-why{line-height:1.4;margin:0 4px 14px}
 .th-safe{
   display:flex;gap:10px;padding:12px 14px;margin-bottom:12px;border-radius:var(--r-card);
   background:color-mix(in srgb,var(--orange) 14%,transparent);font-size:14px;line-height:1.4;
@@ -935,18 +935,20 @@ h4.sec{
 }
 .th-g{flex:1;flex-direction:column;gap:1px;padding:10px 6px}
 .th-g small{font-size:12px;font-weight:400}
+.th-g.danger small{color:var(--label)}
 
 /* knot diagrams — the gap stroke must match the card it sits on */
 .kn{display:block;width:100%;max-height:300px}
 .kn path{fill:none;stroke-linejoin:round}
 .kn-gap{stroke:var(--surface)}
 .kn-rope{stroke:var(--grey)} .kn-rope.alt{stroke:var(--brown)} .kn-rope.new{stroke:var(--acc)}
+.kn .kn-stripe{stroke:var(--label);stroke-width:2;stroke-dasharray:7 7;stroke-linecap:butt}
 .kn-post{fill:var(--surface-3)}
 .kn text{fill:var(--label-2);font-size:13px}
-.kn-nav{background:var(--surface-2)} .kn-nav:disabled{opacity:.32}
+.kn-nav{background:var(--surface-2);width:44px;height:44px} .kn-nav:disabled{opacity:.32}
 .th-steps.tap li{padding:0}
-.th-steps.tap button{display:block;width:100%;text-align:left;padding:9px 0 9px 36px;min-height:44px;color:var(--label-2);line-height:1.38}
-.th-steps.tap .on button{color:var(--label)}
+.th-steps.tap button{display:block;width:100%;text-align:left;padding:9px 0 9px 36px;min-height:44px;color:var(--label);line-height:1.38}
+.th-steps.tap .on button{font-weight:600}
 .th-steps.tap .on::before{background:var(--acc);color:var(--on-acc)}
 
 /* recall rounds */
@@ -977,6 +979,8 @@ h4.sec{
 .rc-chain li{flex:1;min-width:0;border-top:4px solid var(--surface-3);padding-top:7px;min-height:44px;font-size:13px;line-height:1.25;overflow-wrap:break-word}
 .rc-chain .on{border-color:var(--acc)}
 .rc.dark{background:#000;color:#fff}
+.rc.dark .btn{background:#2c2c2e;color:#fff}
+.rc [tabindex="-1"]:focus{outline:none}
 .rc.dark .rc-rounds span{color:rgba(255,255,255,.6);border-color:#3a3a3c} .rc.dark .rc-rounds .on{color:#fff;border-color:var(--acc)}
 .rc-blank{min-height:380px;display:flex;flex-direction:column;justify-content:center;gap:16px;font-size:17px;line-height:1.45}
 .rc-cue{font-size:24px;line-height:1.25;font-weight:600;margin:6px 0 16px}

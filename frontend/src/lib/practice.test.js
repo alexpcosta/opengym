@@ -28,4 +28,10 @@ describe('recall rounds', () => {
   it('only confuses signals with signals that exist', () => {
     expect(Object.entries(POSES).every(([k, p]) => p.near.length === 3 && !p.near.includes(k) && p.near.every(n => POSES[n]))).toBe(true)
   })
+  it('describes each figure without giving its name away', () => {
+    expect(Object.values(POSES).every(p => p.looks && !p.looks.toLowerCase().includes(p.name.toLowerCase()))).toBe(true)
+  })
+  it('never names an accent colour, because the accent is a setting', () => {
+    expect(LESSONS.filter(l => / green /i.test([l.q, l.a, l.drill, ...l.steps].join(' '))).length).toBe(0)
+  })
 })

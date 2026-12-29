@@ -4,16 +4,17 @@
 import { LESSONS } from './learn-data.js'
 import { KNOTS, resolveKnot } from './knots.js'
 
-// Crane hand signals the figure can draw. `near` lists the ones most easily confused with it.
+// Crane hand signals the figure can draw. `looks` describes the figure without naming it, so
+// the quiz works with a screen reader. `near` lists the ones most easily confused with it.
 export const POSES = {
-  stop:  { name: 'Stop', near: ['swing', 'estop', 'boomdown'] },
-  estop: { name: 'Emergency stop', near: ['stop', 'dog', 'swing'] },
-  hoist: { name: 'Hoist', near: ['boomup', 'lower', 'swing'] },
-  lower: { name: 'Lower', near: ['boomdown', 'hoist', 'dog'] },
-  swing: { name: 'Swing', near: ['stop', 'boomup', 'hoist'] },
-  boomup: { name: 'Boom up', near: ['hoist', 'boomdown', 'swing'] },
-  boomdown: { name: 'Boom down', near: ['lower', 'boomup', 'stop'] },
-  dog:   { name: 'Dog everything', near: ['estop', 'lower', 'stop'] },
+  stop:  { name: 'Stop', looks: 'One arm straight out to the side, palm down, swinging back and forth', near: ['swing', 'estop', 'boomdown'] },
+  estop: { name: 'Emergency stop', looks: 'Both arms straight out to the sides, palms down, swinging back and forth', near: ['stop', 'dog', 'swing'] },
+  hoist: { name: 'Hoist', looks: 'Forearm vertical, index finger up, making small circles', near: ['boomup', 'lower', 'swing'] },
+  lower: { name: 'Lower', looks: 'Arm down, index finger down, making small circles', near: ['boomdown', 'hoist', 'dog'] },
+  swing: { name: 'Swing', looks: 'Arm straight out, index finger pointing sideways, not moving', near: ['stop', 'boomup', 'hoist'] },
+  boomup: { name: 'Boom up', looks: 'Arm straight out, fingers closed, thumb up', near: ['hoist', 'boomdown', 'swing'] },
+  boomdown: { name: 'Boom down', looks: 'Arm straight out, fingers closed, thumb down', near: ['lower', 'boomup', 'stop'] },
+  dog:   { name: 'Dog everything', looks: 'Both hands held together at waist level', near: ['estop', 'lower', 'stop'] },
 }
 
 export function shuffle(list, rnd = Math.random) {

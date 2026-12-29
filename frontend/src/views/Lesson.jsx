@@ -40,8 +40,13 @@ function Capstan() {
   </div>
 }
 
+// Keyed by id, so going straight from one lesson to another never keeps the last one's quiz.
 export default function Lesson() {
   const { id } = useParams()
+  return <LessonPage key={id} id={id} />
+}
+
+function LessonPage({ id }) {
   const nav = useNavigate()
   const S = useStore(s => s.S)
   const update = useStore(s => s.update)
@@ -78,7 +83,7 @@ export default function Lesson() {
         </div>
       </Practice>}
     {/* on a review the lesson stays folded: looking it up first would answer the quiz */}
-    {!open ? <div style={{ marginBottom: 12 }}><Button variant="tinted" onClick={() => setOpen(true)}>{t('Show the lesson again')}</Button></div> : <>
+    {!open ? <div style={{ marginBottom: 12 }}><Button onClick={() => setOpen(true)}>{t('Show the lesson again')}</Button></div> : <>
       {l.poses && <div className="card"><PoseRow poses={l.poses} /></div>}
       {KNOTS[l.id] ? <KnotSteps lesson={l} /> : <div className="card">
         <ol className="th-steps">{l.steps.map((s, i) => <li key={i}>{t(s)}</li>)}</ol>

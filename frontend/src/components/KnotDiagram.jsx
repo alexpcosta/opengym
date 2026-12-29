@@ -37,6 +37,8 @@ export default function KnotDiagram({ id, step, label, mask = -1 }) {
       <path d={path(gap)} className="kn-gap" strokeWidth={w + 8} strokeLinecap="butt" />
       <path d={path(old)} className={'kn-rope' + (r < last ? ' alt' : '')} strokeWidth={w} />
       <path d={path(fresh)} className="kn-rope new" strokeWidth={w} />
+      {/* a stripe as well as a colour, for any accent and any colour vision */}
+      <path d={path(fresh)} className="kn-stripe" />
     </g>
   }
   const layer = back => lines.map((_, r) => runs(upTo(r), back).map((run, i) => stretch(r, run, r + '-' + i, 'round')))
